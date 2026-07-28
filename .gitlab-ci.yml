@@ -1,0 +1,30 @@
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  tags:
+    - segundo_parcial
+  script:
+    - echo "Verificando estructura del proyecto..."
+    - test -f package.json && echo "package.json (backend) encontrado correctamente"
+    - test -f client/package.json && echo "package.json (frontend) encontrado correctamente"
+    - test -f Dockerfile && echo "Dockerfile (backend) encontrado correctamente"
+    - test -f client/Dockerfile && echo "Dockerfile (frontend) encontrado correctamente"
+
+build:
+  stage: build
+  tags:
+    - segundo_parcial
+  script:
+    - docker compose build
+
+deploy:
+  stage: deploy
+  tags:
+    - segundo_parcial
+  script:
+    - docker compose down || true
+    - docker compose up -d

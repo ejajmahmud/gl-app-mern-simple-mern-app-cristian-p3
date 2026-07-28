@@ -1,0 +1,43 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: mern_mongo
+    restart: always
+    ports:
+      - "27018:27017"
+    networks:
+      - app-network
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: .
+    container_name: mern_backend
+    restart: always
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongo:27017/simple_mern_db
+      PORT: 3000
+    ports:
+      - "3001:3000"
+    networks:
+      - app-network
+
+  frontend:
+    build: ./client
+    container_name: mern_frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "8084:80"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
